@@ -1,0 +1,29 @@
+# Virtual environment
+venv/
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Secrets (API keys for 6.4)
+.env
+
+# Owlready2 local databases
+*.sqlite3
+*.sqlite3-journal
+
+# Protégé generated files
+catalog-v001.xml
+*.owl~
+*.bak
+
+# Editors
+.vscode/
+.idea/
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
