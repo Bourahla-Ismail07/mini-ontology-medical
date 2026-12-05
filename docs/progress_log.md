@@ -1,5 +1,47 @@
 # Progress Log
 
+## Step 7: Knowledge-based assistant with uncertainty reasoning (6.4)
+- **Date:** 05/12/2026
+- **Status:** Done
+- **What was done:**
+  - `config.py`: reliability, likelihood and attention constants, and the assistant results path
+  - `uncertainty.py` (pure math, no KG):
+    - Dempster-Shafer: `mass_from_symptom`, `dempster_combine`, `combine_all`, `belief`, `plausibility`, `pignistic`
+    - Bayes: `bayes_rank` with a fixed and a size-aware likelihood
+    - Attention-style weighting: `attention_weights` (IDF score and softmax), `attention_reliabilities`
+  - `kg_context.py`: builds the engine inputs from the graph and the cache
+    (omega, disease to symptoms, symptom counts, patient symptoms, disease info, all symptoms)
+  - `nlu.py`: intent detection by keywords and entity extraction by name and synonym matching
+  - `generator.py`: template-based answers whose wording follows the numbers (ties, belief interval width, conflict K)
+  - `assistant.py`: the pipeline (understand, retrieve, rank, generate), `compare_rankers`, `save_results`, and five test cases
+  - Tests: `test_uncertainty.py` (6), `test_kg_context.py` (1), `test_nlu.py` (1)
+  - `main.py`: optional flag `ENABLE_ASSISTANT`
+- **Decisions (and why):**
+  - The extension "link with an AI model" is a self-built knowledge-based assistant, not an LLM:
+    deterministic, no API key, no hallucination, and it uses the uncertainty courses directly
+  - Four rankers are compared: crisp ratio, Bayes, Dempster-Shafer, Dempster-Shafer with attention
+  - Attention is specificity-based (not learned): score ln(N / n_i), softmax, then a per-symptom reliability.
+    With equal specificity it gives exactly the baseline reliability, so the comparison is fair
+  - All probabilities and reliabilities are illustrative assumptions, not medical data
+  - Only observed symptoms are used: a missing symptom means unknown, not absent (open-world)
+  - Generator thresholds are design choices: K below 0.2 agree, above 0.5 conflict, interval wider than 0.5 not conclusive
+  - Treatment questions are refused, because the KG holds no treatment data
+- **Problems met and how they were solved:**
+  - `uncertainty.py` first version used a global omega and a shared vacuous mass: both removed, the frame is now a parameter
+  - Generator hid a tie in the crisp ranking (Asthma and Measles both 1/2): all tied diseases are now listed
+- **Result / proof:**
+  - 8/8 tests passed; the slide example gives K = 0 and masses 0.48, 0.12, 0.32, 0.08
+  - Patient_004 (Fever, Cough): D-S ties Influenza, Measles, Tuberculosis at 29%, K = 0.00; Bayes favours Measles (53%)
+  - Patient_002 (Headache, Nausea): Migraine on top for all rankers, D-S 84%, belief interval [0.80, 1.00]
+  - Patient_005 (no symptom): the answer says there is nothing to rank (unknown, not healthy)
+  - Conflicting symptoms (Fever, shortness of breath): K = 0.64; Asthma 46% with fixed reliability, 93% with attention (K = 0.30)
+  - Treatment question: refused, no treatment data in the KB
+  - Limits observed: no negation handling, no spelling correction, synonyms only through small tables
+  - File produced: `reasoning/assistant_results.json`
+  - Screenshot: (name of the console capture)
+
+---
+
 ## Step 6: Local queries and knowledge graph integration (6.3)
 - **Date:** 05/12/2026
 - **Status:** Done
