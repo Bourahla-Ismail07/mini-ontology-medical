@@ -15,6 +15,20 @@ from reasoner import (
     save_inferred
 )
 
+from queries import (
+    load_local_graph, 
+    diseases_by_symptom, 
+    candidate_diseases, 
+    patients_by_class, 
+    print_results
+)
+
+from kg_linking import link_diseases
+
+
+# Enable external knowledge graph integration when needed.
+ENABLE_KG_LINKING = True
+
 
 def main():
 
@@ -40,6 +54,19 @@ def main():
 
     # test inconsistency in an isolated world
     test_inconsistency(onto)
+
+     # local SPARQL queries on the inferred ontology
+    graph = load_local_graph()
+    print_results("DISEASES WITH FEVER", diseases_by_symptom(graph, "Fever"))
+    print_results("CANDIDATES FOR Patient_004", candidate_diseases(graph, "Patient_004"))
+    print_results("ADULT PATIENTS", patients_by_class(graph, "AdultPatient"))
+
+    # optional: external knowledge graph integration
+    if ENABLE_KG_LINKING:
+        link_diseases(onto)
+
+        # save ontology with external identifiers
+        save_inferred(onto)
 
 
 if __name__ == "__main__":
