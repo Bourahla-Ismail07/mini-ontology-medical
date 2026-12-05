@@ -88,6 +88,14 @@ def create_data_properties(onto):
             domain = [onto.Disease]
             range = [str]
 
+        class hasWikidataId(DataProperty) :
+            domain = [onto.Disease]
+            range = [str]
+
+        class hasICD10Code(DataProperty) :
+            domain = [onto.Disease]
+            range = [str]
+
         # symptom
         class hasSymptomName(DataProperty):
             domain = [onto.Symptom]
