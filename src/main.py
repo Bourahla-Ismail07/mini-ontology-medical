@@ -24,6 +24,9 @@ from queries import (
 )
 
 from kg_linking import link_diseases
+from assistant import run_test_cases
+
+ENABLE_ASSISTANT = True
 
 
 # Enable external knowledge graph integration when needed.
@@ -67,6 +70,9 @@ def main():
 
         # save ontology with external identifiers
         save_inferred(onto)
+
+    if ENABLE_ASSISTANT:
+        run_test_cases()
 
 
 if __name__ == "__main__":
