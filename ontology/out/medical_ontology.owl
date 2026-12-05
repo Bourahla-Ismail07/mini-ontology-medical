@@ -68,6 +68,16 @@
   <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
 </owl:DatatypeProperty>
 
+<owl:DatatypeProperty rdf:about="#hasWikidataId">
+  <rdfs:domain rdf:resource="#Disease"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hasICD10Code">
+  <rdfs:domain rdf:resource="#Disease"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
 <owl:DatatypeProperty rdf:about="#hasSymptomName">
   <rdfs:domain rdf:resource="#Symptom"/>
   <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
@@ -237,6 +247,24 @@
   <hasSeverity rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Moderate</hasSeverity>
 </owl:NamedIndividual>
 
+<owl:NamedIndividual rdf:about="#Polyuria">
+  <rdf:type rdf:resource="#PhysicalSymptom"/>
+  <hasSymptomName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Polyuria</hasSymptomName>
+  <hasSeverity rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Moderate</hasSeverity>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Polydipsia">
+  <rdf:type rdf:resource="#PhysicalSymptom"/>
+  <hasSymptomName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Polydipsia</hasSymptomName>
+  <hasSeverity rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Moderate</hasSeverity>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Polyphagia">
+  <rdf:type rdf:resource="#PhysicalSymptom"/>
+  <hasSymptomName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Polyphagia</hasSymptomName>
+  <hasSeverity rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Mild</hasSeverity>
+</owl:NamedIndividual>
+
 <owl:NamedIndividual rdf:about="#Anxiety">
   <rdf:type rdf:resource="#PsychologicalSymptom"/>
   <hasSymptomName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Anxiety</hasSymptomName>
@@ -252,9 +280,9 @@
 <owl:NamedIndividual rdf:about="#Influenza">
   <rdf:type rdf:resource="#InfectiousDisease"/>
   <diseaseHasSymptom rdf:resource="#Cough"/>
+  <diseaseHasSymptom rdf:resource="#Headache"/>
   <diseaseHasSymptom rdf:resource="#MusclePain"/>
   <diseaseHasSymptom rdf:resource="#Fever"/>
-  <diseaseHasSymptom rdf:resource="#Headache"/>
   <diseaseHasSymptom rdf:resource="#Fatigue"/>
   <hasDiseaseName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Influenza</hasDiseaseName>
   <hasDiseaseDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Viral respiratory infection</hasDiseaseDescription>
@@ -298,15 +326,16 @@
 
 <owl:NamedIndividual rdf:about="#Diabetes">
   <rdf:type rdf:resource="#NonInfectiousDisease"/>
-  <diseaseHasSymptom rdf:resource="#Nausea"/>
   <diseaseHasSymptom rdf:resource="#Fatigue"/>
+  <diseaseHasSymptom rdf:resource="#Polyuria"/>
+  <diseaseHasSymptom rdf:resource="#Polyphagia"/>
+  <diseaseHasSymptom rdf:resource="#Polydipsia"/>
   <hasDiseaseName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Diabetes</hasDiseaseName>
   <hasDiseaseDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Disease affecting blood glucose regulation</hasDiseaseDescription>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#Hypertension">
   <rdf:type rdf:resource="#NonInfectiousDisease"/>
-  <diseaseHasSymptom rdf:resource="#Headache"/>
   <hasDiseaseName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Hypertension</hasDiseaseName>
   <hasDiseaseDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Persistently elevated blood pressure</hasDiseaseDescription>
 </owl:NamedIndividual>
@@ -331,8 +360,8 @@
   <rdf:type rdf:resource="#AdultPatient"/>
   <hasDisease rdf:resource="#Influenza"/>
   <hasSymptom rdf:resource="#Cough"/>
-  <hasSymptom rdf:resource="#Fever"/>
   <hasSymptom rdf:resource="#Headache"/>
+  <hasSymptom rdf:resource="#Fever"/>
   <hasId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">P001</hasId>
   <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ahmed</hasName>
   <hasAge rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">25</hasAge>

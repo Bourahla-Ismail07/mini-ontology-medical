@@ -1,0 +1,153 @@
+{
+    "Influenza": {
+        "qid": "Q2840",
+        "description": "infectious disease caused by an influenza virus",
+        "icd10": [
+            "J10",
+            "J11",
+            "J9"
+        ],
+        "symptoms": [
+            "chest pain",
+            "chills",
+            "cough",
+            "fatigue",
+            "fever",
+            "headache",
+            "myalgia",
+            "nasal congestion",
+            "rhinitis"
+        ],
+        "dbpedia_uri": "http://dbpedia.org/resource/Influenza",
+        "abstract": "Influenza, commonly known as the flu, is an infectious disease caused by influenza viruses. Symptoms range from mild to severe and often include fever, runny nose, sore throat, muscle pain, headache, coughing, and fatigue. These symptoms begin one to four days after exposure to the virus and last for about two to eight days. Diarrhea and vomiting can occur, particularly in children. Influenza may progress to pneumonia from the virus or a subsequent bacterial infection. Other complications include acute respiratory distress syndrome, meningitis, encephalitis, and worsening of pre-existing health problems such as asthma and cardiovascular disease."
+    },
+    "Cold": {
+        "qid": "Q12125",
+        "description": "common viral infection of upper respiratory tract",
+        "icd10": [
+            "J00"
+        ],
+        "symptoms": [
+            "cough",
+            "fever",
+            "headache",
+            "nasal congestion",
+            "runny nose",
+            "sneeze",
+            "snoring",
+            "sore throat",
+            "tinnitus"
+        ],
+        "dbpedia_uri": "http://dbpedia.org/resource/Common_cold",
+        "abstract": "The common cold, or simply a cold, is a viral infectious disease of the upper respiratory tract that primarily affects the respiratory mucosa of the nose, throat, sinuses, and larynx. Signs and symptoms may appear in as little as two days after exposure to the virus. These may include coughing, sore throat, runny nose, sneezing, headache, fatigue, and fever. People usually recover in seven to ten days, but some symptoms may last up to three weeks. Occasionally, those with other health problems may develop pneumonia. When general symptoms are systemic and the disease is severe, the terms \"flu-like\" or \"influenza-like illness\" may be used instead."
+    },
+    "Tuberculosis": {
+        "qid": "Q12204",
+        "description": "infectious disease caused by the bacterium Mycobacterium tuberculosis",
+        "icd10": [
+            "A15-A19"
+        ],
+        "symptoms": [
+            "chest pain",
+            "chills",
+            "cough",
+            "fatigue",
+            "fever",
+            "hemoptysis",
+            "night sweats",
+            "weight loss"
+        ],
+        "dbpedia_uri": "http://dbpedia.org/resource/Tuberculosis",
+        "abstract": "Tuberculosis (TB), known historically as consumption, is a contagious infection usually caused by Mycobacterium tuberculosis (MTB) bacteria. It often initially infects the lungs, but can spread to other parts of the body. Most infections show no symptoms, in which case tuberculosis is considered to be inactive or latent. A small proportion of latent infections progress to active disease that, if left untreated, can be fatal. Typical symptoms of active TB are chronic cough with blood-containing mucus, fever, night sweats, and weight loss. Infection of other organs can cause a wide range of symptoms."
+    },
+    "Chickenpox": {
+        "qid": "Q44727",
+        "description": "human disease",
+        "icd10": [
+            "B01"
+        ],
+        "symptoms": [
+            "erosion",
+            "fatigue",
+            "fever",
+            "headache",
+            "itch",
+            "low-grade fever",
+            "lymphadenopathy",
+            "macula",
+            "papule",
+            "vesicle"
+        ],
+        "dbpedia_uri": "http://dbpedia.org/resource/Chickenpox",
+        "abstract": "Chickenpox, also known as varicella, is a highly contagious, vaccine-preventable disease caused by varicella zoster virus (VZV), a member of the herpesvirus family. The disease results in a characteristic skin rash that forms small, itchy blisters, which eventually scab over. It usually starts on the chest, back, and face. It then spreads to the rest of the body. The rash and other symptoms, such as fever, tiredness, and headaches, usually last five to seven days. Complications may occasionally include pneumonia, inflammation of the brain, and bacterial skin infections. The disease is usually more severe in adults than in children."
+    },
+    "Measles": {
+        "qid": "Q79793",
+        "description": "viral disease affecting humans",
+        "icd10": [],
+        "symptoms": [
+            "Stimson's triad",
+            "anorexia",
+            "conjunctivitis",
+            "cough",
+            "diarrhea",
+            "fever",
+            "lymphadenopathy",
+            "maculopapular rash",
+            "runny nose"
+        ],
+        "dbpedia_uri": "http://dbpedia.org/resource/Measles",
+        "abstract": "Measles is a highly contagious, vaccine-preventable infectious disease caused by the measles virus. Other names include morbilli, rubeola, 9-day measles, red measles, and English measles. Symptoms usually develop 10–12 days after exposure to an infected person and last 7–10 days. Initial symptoms typically include fever, often greater than 40 °C (104 °F), cough, runny nose, and inflamed eyes. Small white spots known as Koplik spots may form inside the mouth two or three days after the start of symptoms, followed by a rash which usually starts on the face and then spreads to the rest of the body. Common complications include diarrhea, middle ear infection (7%), and pneumonia (6%). These occur in part due to measles-induced immunosuppression. Less commonly, seizures, blindness, or inflammation of the brain may occur."
+    },
+    "Diabetes": {
+        "qid": "Q12206",
+        "description": "group of metabolic disorders characterized by high blood sugar levels over a prolonged period",
+        "icd10": [],
+        "symptoms": [
+            "polydipsia",
+            "polyphagia",
+            "polyuria"
+        ],
+        "dbpedia_uri": "http://dbpedia.org/resource/Diabetes",
+        "abstract": "Diabetes mellitus, commonly known as diabetes, is a group of common endocrine diseases characterized by sustained high blood sugar levels. Diabetes tends to progress in severity, and is due to either a reduced production of the hormone insulin by the pancreas or unresponsiveness of bodily cells to insulin's effects. Classic symptoms include the three Ps: polydipsia, polyuria, and polyphagia, together with weight loss and blurred vision. If left untreated, the disease can lead to many health complications, including disorders of the cardiovascular system, eye, kidney, and nerves."
+    },
+    "Hypertension": {
+        "qid": "Q41861",
+        "description": "long term medical condition with elevated arterial blood pressure",
+        "icd10": [
+            "I10-I1515."
+        ],
+        "symptoms": [],
+        "dbpedia_uri": "http://dbpedia.org/resource/Hypertension",
+        "abstract": "Hypertension, also known as high blood pressure, is a long-term medical condition in which the blood pressure in the arteries is persistently elevated. High blood pressure usually does not cause symptoms itself. It is, however, a major risk factor for stroke, coronary artery disease, heart failure, atrial fibrillation, peripheral arterial disease, vision loss, chronic kidney disease, and dementia. Hypertension is a major cause of premature death worldwide."
+    },
+    "Asthma": {
+        "qid": "Q35869",
+        "description": "long-term disease involving inflamed airways",
+        "icd10": [],
+        "symptoms": [
+            "chest pain",
+            "cough",
+            "inflammation",
+            "wheeze"
+        ],
+        "dbpedia_uri": "http://dbpedia.org/resource/Asthma",
+        "abstract": "Asthma is a common long-term inflammatory disease of the airways. It is characterized by variable and recurring symptoms and reduced lung function. Symptoms include episodes of wheezing, coughing, chest tightness, and shortness of breath. A sudden worsening of asthma symptoms sometimes called an asthma attack or an asthma exacerbation can occur when allergens, pollen, dust, or other particles are inhaled into the lungs, causing the bronchioles to constrict and produce mucus, which then restricts oxygen flow to the alveoli. These may occur a few times a day or a few times per week. Depending on the person, asthma symptoms may become worse at night or with exercise."
+    },
+    "Migraine": {
+        "qid": "Q133823",
+        "description": "disorder resulting in recurrent moderate-severe headaches",
+        "icd10": [
+            "G43.9"
+        ],
+        "symptoms": [
+            "burping",
+            "headache",
+            "nausea",
+            "photophobia",
+            "vomiting"
+        ],
+        "dbpedia_uri": "http://dbpedia.org/resource/Migraine",
+        "abstract": "Migraine is a neurological disorder that causes moderate-to-severe headaches. The pain often affects one side of the head, but can affect both. It is generally associated with nausea, light sensitivity and sound sensitivity. Other symptoms may include dizziness, vomiting, and difficulty thinking. In some cases, a migraine attack begins with a period of sensory disturbance known as an aura. Some people experience occasional attacks, while others have frequent headaches. In some cases, frequent use of pain medications may lead to medication overuse headache."
+    }
+}
