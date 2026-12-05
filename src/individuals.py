@@ -34,6 +34,18 @@ def create_symptoms(onto):
         musclepain.hasSymptomName = ["Muscle pain"]
         musclepain.hasSeverity = ["Moderate"]
 
+        polyuria = onto.PhysicalSymptom("Polyuria")
+        polyuria.hasSymptomName = ["Polyuria"]
+        polyuria.hasSeverity = ["Moderate"]
+
+        polydipsia = onto.PhysicalSymptom("Polydipsia")
+        polydipsia.hasSymptomName = ["Polydipsia"]
+        polydipsia.hasSeverity = ["Moderate"]
+
+        polyphagia = onto.PhysicalSymptom("Polyphagia")
+        polyphagia.hasSymptomName = ["Polyphagia"]
+        polyphagia.hasSeverity = ["Mild"]
+
         # psychological symptoms
         anxiety = onto.PsychologicalSymptom("Anxiety")
         anxiety.hasSymptomName = ["Anxiety"]
@@ -108,8 +120,7 @@ def link_diseases_to_symptoms(onto):
         ]
 
         # non-infectious diseases
-        onto.Diabetes.diseaseHasSymptom = [onto.Fatigue, onto.Nausea]
-        onto.Hypertension.diseaseHasSymptom = [onto.Headache]
+        onto.Diabetes.diseaseHasSymptom = [ onto.Polyuria, onto.Polydipsia, onto.Polyphagia,onto.Fatigue]
         onto.Asthma.diseaseHasSymptom = [onto.Cough, onto.ShortnessOfBreath]
         onto.Migraine.diseaseHasSymptom = [onto.Headache, onto.Nausea]
 
