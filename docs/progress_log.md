@@ -1,5 +1,43 @@
 # Progress Log
 
+## Step 5: OWL reasoner (6.2)
+- **Date:** 05/12/2026
+- **Status:** Done
+- **What was done:**
+  - `config.py`: added `REASONING_DIR` and `INFERRED_OWL_FILE`
+  - `reasoner.py`:
+    - `run_reasoner`: runs HermiT with `infer_property_values=True`
+    - `print_inferred_classes`: prints the classes of each patient after reasoning
+    - `check_consistency`: runs HermiT and reports whether the ontology is consistent
+    - `test_inconsistency`: runs two tests, each with one deliberately wrong individual
+      in its own isolated copy (disjointness, and exactly one id)
+    - `save_inferred`: saves the post-reasoning ontology
+  - `main.py`: calls the reasoner functions after the inspection functions
+- **Decisions (and why):**
+  - Each inconsistency test saves the ontology to a temporary file and loads it in a separate `World()`,
+    so the broken individual never touches the real ontology or the saved files,
+    and a broken world is never reused
+  - Test 1 is an AdultPatient that is also a ChildPatient, which breaks the disjointness axiom
+  - Test 2 is a patient with two different ids, which breaks the "exactly one id" restriction
+  - Each wrong individual breaks only one rule, so a result can be traced to its cause
+  - A patient with no id is not tested as an error: under the open-world assumption
+    a missing id is "unknown", so only too many ids is inconsistent
+  - HermiT was used first; Pellet is kept for a later comparison
+- **Problems met and how they were solved:**
+  - The first version of `test_inconsistency` only covered the disjointness rule:
+    the cardinality rule was added as a second test, with a helper that creates
+    one isolated world per test
+- **Result / proof:**
+  - Java 17.0.12 detected, HermiT ran in about 1 second
+  - Automatic classification: Patient_004 (age 40) was reparented from Patient to AdultPatient,
+    and Patient_005 (age 7) from Patient to ChildPatient, from their age alone
+  - Patients 1 to 3 kept their asserted classes
+  - Consistency check: the ontology is consistent
+  - Inconsistency tests: 2/2 passed (disjointness and cardinality), HermiT detected both contradictions
+  - File produced: `reasoning/medical_ontology_inferred.owl`
+  - Screenshot: (name of the console capture)
+
+---
 
 ## Step 4: Assembly, inspection and first run
 - **Date:** 04/12/2026
