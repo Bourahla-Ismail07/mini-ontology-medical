@@ -24,3 +24,12 @@ TIMEOUT = 30  # seconds
 
 CACHE_DIR = REASONING_DIR / "cache"
 CACHE_FILE = CACHE_DIR / "kg_cache.json"
+
+# probability constants 
+BASE_RELIABILITY = 0.8      # fixed reliability of one symptom (D-S baseline)
+MAX_RELIABILITY = 0.95      # cap: no symptom ever gets full certainty
+ATTENTION_TEMPERATURE = 1.0
+LIKELIHOOD_PRESENT = 0.9    # Bayes: P(symptom | disease has it)
+LIKELIHOOD_ABSENT = 0.05    # Bayes: P(symptom | disease lacks it)
+
+ASSISTANT_RESULTS_FILE = REASONING_DIR / "assistant_results.json" 
