@@ -279,25 +279,25 @@
 
 <owl:NamedIndividual rdf:about="#Influenza">
   <rdf:type rdf:resource="#InfectiousDisease"/>
-  <diseaseHasSymptom rdf:resource="#Cough"/>
-  <diseaseHasSymptom rdf:resource="#Headache"/>
   <diseaseHasSymptom rdf:resource="#MusclePain"/>
-  <diseaseHasSymptom rdf:resource="#Fever"/>
+  <diseaseHasSymptom rdf:resource="#Headache"/>
   <diseaseHasSymptom rdf:resource="#Fatigue"/>
+  <diseaseHasSymptom rdf:resource="#Fever"/>
+  <diseaseHasSymptom rdf:resource="#Cough"/>
   <hasDiseaseName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Influenza</hasDiseaseName>
   <hasDiseaseDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Viral respiratory infection</hasDiseaseDescription>
   <hasWikidataId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Q2840</hasWikidataId>
-  <hasICD10Code rdf:datatype="http://www.w3.org/2001/XMLSchema#string">J10</hasICD10Code>
   <hasICD10Code rdf:datatype="http://www.w3.org/2001/XMLSchema#string">J11</hasICD10Code>
+  <hasICD10Code rdf:datatype="http://www.w3.org/2001/XMLSchema#string">J10</hasICD10Code>
   <hasICD10Code rdf:datatype="http://www.w3.org/2001/XMLSchema#string">J9</hasICD10Code>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#Cold">
   <rdf:type rdf:resource="#InfectiousDisease"/>
+  <diseaseHasSymptom rdf:resource="#Fatigue"/>
+  <diseaseHasSymptom rdf:resource="#SoreThroat"/>
   <diseaseHasSymptom rdf:resource="#Cough"/>
   <diseaseHasSymptom rdf:resource="#Headache"/>
-  <diseaseHasSymptom rdf:resource="#SoreThroat"/>
-  <diseaseHasSymptom rdf:resource="#Fatigue"/>
   <hasDiseaseName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Cold</hasDiseaseName>
   <hasDiseaseDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Viral infection of the upper respiratory tract</hasDiseaseDescription>
   <hasWikidataId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Q12125</hasWikidataId>
@@ -306,9 +306,9 @@
 
 <owl:NamedIndividual rdf:about="#Tuberculosis">
   <rdf:type rdf:resource="#InfectiousDisease"/>
-  <diseaseHasSymptom rdf:resource="#Cough"/>
-  <diseaseHasSymptom rdf:resource="#Fever"/>
   <diseaseHasSymptom rdf:resource="#Fatigue"/>
+  <diseaseHasSymptom rdf:resource="#Fever"/>
+  <diseaseHasSymptom rdf:resource="#Cough"/>
   <hasDiseaseName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tuberculosis</hasDiseaseName>
   <hasDiseaseDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Bacterial infectious disease</hasDiseaseDescription>
   <hasWikidataId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Q12204</hasWikidataId>
@@ -317,9 +317,9 @@
 
 <owl:NamedIndividual rdf:about="#Chickenpox">
   <rdf:type rdf:resource="#InfectiousDisease"/>
-  <diseaseHasSymptom rdf:resource="#Fever"/>
-  <diseaseHasSymptom rdf:resource="#Headache"/>
   <diseaseHasSymptom rdf:resource="#Fatigue"/>
+  <diseaseHasSymptom rdf:resource="#Headache"/>
+  <diseaseHasSymptom rdf:resource="#Fever"/>
   <hasDiseaseName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Chickenpox</hasDiseaseName>
   <hasDiseaseDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Viral infection causing an itchy rash</hasDiseaseDescription>
   <hasWikidataId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Q44727</hasWikidataId>
@@ -328,8 +328,8 @@
 
 <owl:NamedIndividual rdf:about="#Measles">
   <rdf:type rdf:resource="#InfectiousDisease"/>
-  <diseaseHasSymptom rdf:resource="#Cough"/>
   <diseaseHasSymptom rdf:resource="#Fever"/>
+  <diseaseHasSymptom rdf:resource="#Cough"/>
   <hasDiseaseName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Measles</hasDiseaseName>
   <hasDiseaseDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Highly contagious viral infection</hasDiseaseDescription>
   <hasWikidataId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Q79793</hasWikidataId>
@@ -338,9 +338,9 @@
 <owl:NamedIndividual rdf:about="#Diabetes">
   <rdf:type rdf:resource="#NonInfectiousDisease"/>
   <diseaseHasSymptom rdf:resource="#Fatigue"/>
+  <diseaseHasSymptom rdf:resource="#Polydipsia"/>
   <diseaseHasSymptom rdf:resource="#Polyuria"/>
   <diseaseHasSymptom rdf:resource="#Polyphagia"/>
-  <diseaseHasSymptom rdf:resource="#Polydipsia"/>
   <hasDiseaseName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Diabetes</hasDiseaseName>
   <hasDiseaseDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Disease affecting blood glucose regulation</hasDiseaseDescription>
   <hasWikidataId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Q12206</hasWikidataId>
@@ -365,8 +365,8 @@
 
 <owl:NamedIndividual rdf:about="#Migraine">
   <rdf:type rdf:resource="#NonInfectiousDisease"/>
-  <diseaseHasSymptom rdf:resource="#Nausea"/>
   <diseaseHasSymptom rdf:resource="#Headache"/>
+  <diseaseHasSymptom rdf:resource="#Nausea"/>
   <hasDiseaseName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Migraine</hasDiseaseName>
   <hasDiseaseDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Neurological disorder causing recurrent headaches</hasDiseaseDescription>
   <hasWikidataId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Q133823</hasWikidataId>
@@ -376,9 +376,9 @@
 <owl:NamedIndividual rdf:about="#Patient_001">
   <rdf:type rdf:resource="#AdultPatient"/>
   <hasDisease rdf:resource="#Influenza"/>
-  <hasSymptom rdf:resource="#Cough"/>
   <hasSymptom rdf:resource="#Headache"/>
   <hasSymptom rdf:resource="#Fever"/>
+  <hasSymptom rdf:resource="#Cough"/>
   <hasId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">P001</hasId>
   <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ahmed</hasName>
   <hasAge rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">25</hasAge>
@@ -388,8 +388,8 @@
 <owl:NamedIndividual rdf:about="#Patient_002">
   <rdf:type rdf:resource="#AdultPatient"/>
   <hasDisease rdf:resource="#Migraine"/>
-  <hasSymptom rdf:resource="#Nausea"/>
   <hasSymptom rdf:resource="#Headache"/>
+  <hasSymptom rdf:resource="#Nausea"/>
   <hasId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">P002</hasId>
   <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sarah</hasName>
   <hasAge rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">32</hasAge>
@@ -399,8 +399,8 @@
 <owl:NamedIndividual rdf:about="#Patient_003">
   <rdf:type rdf:resource="#ChildPatient"/>
   <hasDisease rdf:resource="#Cold"/>
-  <hasSymptom rdf:resource="#Cough"/>
   <hasSymptom rdf:resource="#SoreThroat"/>
+  <hasSymptom rdf:resource="#Cough"/>
   <hasId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">P003</hasId>
   <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Yacine</hasName>
   <hasAge rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">12</hasAge>
@@ -409,8 +409,8 @@
 
 <owl:NamedIndividual rdf:about="#Patient_004">
   <rdf:type rdf:resource="#Patient"/>
-  <hasSymptom rdf:resource="#Cough"/>
   <hasSymptom rdf:resource="#Fever"/>
+  <hasSymptom rdf:resource="#Cough"/>
   <rdf:type rdf:resource="#AdultPatient"/>
   <hasId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">P004</hasId>
   <hasName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Meriem</hasName>
