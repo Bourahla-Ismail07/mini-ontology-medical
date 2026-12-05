@@ -1,5 +1,54 @@
 # Progress Log
 
+## Step 6: Local queries and knowledge graph integration (6.3)
+- **Date:** 05/12/2026
+- **Status:** Done
+- **What was done:**
+  - `schema.py`: added the data properties `hasWikidataId` and `hasICD10Code` on Disease
+  - `config.py`: added the Wikidata and DBpedia endpoints, the User-Agent, the timeout and the cache path
+  - `queries.py` (local SPARQL on the inferred ontology, offline):
+    - `load_local_graph`, `diseases_by_symptom`, `candidate_diseases`, `patients_by_class`, `print_results`
+    - `candidate_diseases` ranks diseases by matched symptoms and shows a ratio (matches / total symptoms of the disease)
+  - `kg_client.py` (external graphs):
+    - `run_sparql`, `find_wikidata_entity`, `fetch_wikidata_facts`, `fetch_dbpedia_uri`, `fetch_abstract`
+  - `kg_linking.py`:
+    - `link_diseases` fills `hasWikidataId` and `hasICD10Code` for the 9 diseases
+    - `compare_symptoms` compares local symptoms with Wikidata's
+    - `load_cache` and `save_cache` store results in `reasoning/cache/kg_cache.json`
+  - `main.py`: local queries run after the reasoner; KG linking is optional through `ENABLE_KG_LINKING`
+- **Decisions (and why):**
+  - Queries run on the inferred file, so reasoner results (Patient_004 as AdultPatient) are visible to SPARQL
+  - Candidate diseases are ranked with a ratio, so a 2/2 match is stronger than a 2/5 match
+  - An atomic cache and a 1 second pause between calls keep the project runnable offline and polite to the endpoints
+  - The label "Cold" is searched as "Common cold" through a `SEARCH_LABELS` dictionary, while the local name stays "Cold"
+  - DBpedia is kept as the link (resource URI), and the abstract text comes from Wikipedia
+- **Problems met and how they were solved:**
+  - `queries.py` first version used an invalid namespace (no `#`) and invalid SPARQL: rewritten with a `Namespace` ending in `#` and a query built per symptom
+  - New dependency `requests`: installed and added to `requirements.txt`
+  - Ambiguous label "Cold": solved with `SEARCH_LABELS`
+  - DBpedia returned no abstract: a raw query showed the resources exist, but 0 `dbo:abstract` values are returned on that endpoint.
+    Abstract now fetched from the Wikipedia summary API; DBpedia kept for the resource URI
+  - Symptom comparison with Wikidata (Step 6) showed Diabetes was modelled poorly: added Polyuria, Polydipsia and Polyphagia 
+    (13  symptoms in total) and linked them to Diabetes; Nausea removed from Diabetes
+  - Hypertension → Headache was not supported by Wikidata or the Wikipedia abstract: link removed 
+    (Hypertension now has no symptom,     which stays valid under the open-world assumption)
+  - The symptom comparison revealed two modelling gaps in the local ontology (Diabetes with no matching symptom, Hypertension with
+    a symptom that Wikidata does not support): fixed in `individuals.py` (see Step 3) and the comparison re-run from the cache
+- **Result / proof:**
+  - **Result / proof:** the run printed the 3 root class trees (6 subclasses in total),
+    27 individuals (13 symptoms, 9 diseases, 5 patients) and all the object relations,
+  - 260 triples loaded from the inferred ontology
+  - All 9 diseases linked to a Wikidata ID and a DBpedia resource, descriptions checked by eye
+  - Symptom comparison: matching, local-only and Wikidata-only symptoms printed per disease
+  - After the fix, Diabetes matches Wikidata on Polyuria, Polydipsia and Polyphagia; Hypertension has no symptom on either side
+  - Coverage gaps noticed: no ICD-10 code for Measles, Diabetes and Asthma;
+    one malformed code from Wikidata for Hypertension (`I10-I1515.`);
+    synonyms are not matched by the string comparison (Muscle pain / myalgia, fever / low-grade fever)
+  - Files produced: `reasoning/cache/kg_cache.json`, updated `reasoning/medical_ontology_inferred.owl`
+  - Screenshot: (name of the console capture)
+
+---
+
 ## Step 5: OWL reasoner (6.2)
 - **Date:** 05/12/2026
 - **Status:** Done
