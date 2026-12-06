@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Medical ontology assistant</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="chat" aria-label="Medical ontology assistant">
+    <header class="chat-head">
+      <h1>Medical ontology assistant</h1>
+      <p>Ask about symptoms, diseases or a patient. Answers come from the ontology.</p>
+    </header>
+
+    <section id="log" class="log" aria-live="polite"></section>
+
+    <div id="chips" class="chips">
+      <button type="button" class="chip">What could Patient_004 have?</button>
+      <button type="button" class="chip">I have a fever and I am short of breath</button>
+      <button type="button" class="chip">What are the symptoms of flu?</button>
+    </div>
+
+    <form id="form" class="composer" autocomplete="off">
+      <input id="input" type="text" maxlength="500" placeholder="Ask a question" aria-label="Your question">
+      <button id="send" type="submit" class="send" aria-label="Send">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path d="M2 21 23 12 2 3v7l15 2-15 2z" fill="currentColor"/>
+        </svg>
+      </button>
+    </form>
+
+    <p class="note">Illustrative ranking from a small ontology. Not medical advice.</p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
