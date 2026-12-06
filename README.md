@@ -25,6 +25,29 @@ OWL ontology, then reason over it automatically.
 2. Install the dependencies with `pip install -r requirements.txt`
 3. Check that Java is installed with `java -version`
 
+## Tests
+The tests are in `tests/` and use pytest.
+
+```
+pip install -r requirements-dev.txt
+python src/main.py        # once: creates the inferred ontology and the cache
+pytest                    # all tests
+pytest -m "not slow"      # skip the HermiT test (needs Java)
+```
+
+| File | What it checks |
+|---|---|
+| `test_uncertainty.py` | Dempster-Shafer, Bayes and attention-style weighting, with the course example |
+| `test_queries.py` | Local SPARQL queries and the reasoner results in the saved file |
+| `test_kg_context.py` | Conversion of the graph and the cache into engine data |
+| `test_nlu.py` | Intent detection and entity extraction |
+| `test_generator.py` | The answer wording follows the numbers (ties, conflict K) |
+| `test_assistant.py` | The five demo cases end to end |
+| `test_api.py` | The chatbot API routes |
+| `test_reasoner.py` | HermiT classification and contradiction detection (slow) |
+
+Tests that need the ontology or the cache are skipped if the files do not exist yet.
+
 ## Run
 `python src/main.py`
 

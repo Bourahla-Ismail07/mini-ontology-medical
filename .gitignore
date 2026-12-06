@@ -27,3 +27,6 @@ catalog-v001.xml
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+# pytest
+.pytest_cache/
