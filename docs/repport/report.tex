@@ -1,0 +1,348 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=2.4cm,top=2.6cm]{geometry}
+\usepackage{graphicx,booktabs,array}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,fit,backgrounds}
+\usepackage{float,listings,enumitem,titlesec,fancyhdr,caption}
+\usepackage{tcolorbox}
+\usepackage[colorlinks=true,linkcolor=navy,urlcolor=navy]{hyperref}
+
+\definecolor{navy}{HTML}{1F2A7A}
+\definecolor{gbl}{HTML}{4A6FA5}
+\definecolor{gpu}{HTML}{6A5FB0}
+\definecolor{gor}{HTML}{C98A3A}
+\definecolor{gtx}{HTML}{6B6B6B}
+\definecolor{codebg}{HTML}{F5F5F5}
+
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}
+\linespread{1.08}
+\titleformat{\section}{\Large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{16pt}{6pt}
+\setlist{itemsep=2pt,topsep=3pt}
+\captionsetup{font=small,labelfont=bf}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{Mini-Ontology: reasoning and uncertainty}\rhead{Project report}
+\cfoot{\thepage}\renewcommand{\headrulewidth}{0.4pt}
+
+\lstdefinestyle{out}{basicstyle=\ttfamily\tiny,backgroundcolor=\color{codebg},frame=single,
+  rulecolor=\color{gray!40},breaklines=true,columns=fullflexible,aboveskip=4pt,belowskip=6pt}
+\lstdefinestyle{code}{language=Python,basicstyle=\ttfamily\scriptsize,backgroundcolor=\color{codebg},
+  frame=single,rulecolor=\color{gray!40},numbers=left,numberstyle=\tiny\color{gtx},numbersep=5pt,
+  keywordstyle=\color{navy}\bfseries,commentstyle=\color{gtx},stringstyle=\color{gor},
+  breaklines=true,columns=fullflexible,showstringspaces=false}
+\lstset{style=out}
+\newcommand{\code}[1]{\texttt{\small #1}}
+
+\newtcolorbox{note}[1]{colback=white,colframe=gray!55,boxrule=0.4pt,arc=2pt,
+  left=5pt,right=5pt,top=3pt,bottom=3pt,title={#1},fonttitle=\bfseries\small,
+  coltitle=black,colbacktitle=gray!10,fontupper=\small}
+
+\newcommand{\Bel}{\mathrm{Bel}}\newcommand{\Pl}{\mathrm{Pl}}\newcommand{\BetP}{\mathrm{BetP}}
+
+\begin{document}
+
+% ---------- title block ----------
+\begin{center}
+{\color{gtx} Module: Raisonnement des connaissances \quad|\quad Responsible: Dr.\ Daikh Fatima Zohra}\\[10pt]
+{\Huge\bfseries Mini-Ontology}\\[6pt]
+{\large Medical domain: OWL reasoning, knowledge graph and uncertainty}\\[10pt]
+Bourahla Ismail Ahmed Abdelaziz \quad|\quad 4th year, AI Engineering\\
+December 6, 2026
+\end{center}
+\vspace{4pt}\hrule
+
+% ---------- 1 ----------
+\section{Project theme}
+This project builds a mini-ontology of the medical domain, with diseases, symptoms and patients (course topic 6.1).
+The ontology is written in OWL from Python, then checked by an automatic reasoner (6.2).
+It is linked to two public knowledge graphs, Wikidata and DBpedia (6.3).
+As the extension (6.4), a knowledge-based assistant ranks candidate diseases from symptoms
+with Bayes and Dempster-Shafer, and a small web chatbot gives access to it.
+
+% ---------- 2 ----------
+\section{Introduction}
+An \textbf{ontology} is a formal description of the concepts of a domain and of the relations between them,
+written in a logic so that a machine can reason over it. In description logic it has three parts:
+\begin{itemize}
+\item \textbf{TBox} (terminology): axioms between classes, such as $\mathit{Adult}\sqcap\mathit{Child}\sqsubseteq\bot$.
+\item \textbf{RBox} (roles): axioms on properties, such as $\mathit{hasSymptom}\equiv\mathit{isSymptomOf}^{-}$.
+\item \textbf{ABox} (assertions): facts about individuals, such as $P_4:\mathit{Patient}$ and $\mathit{hasAge}(P_4,40)$ ($P_4$ is Patient\_004).
+\end{itemize}
+Ontologies are used to share a vocabulary, to check consistency, to infer facts that were never written,
+and to integrate data from several sources.
+
+\begin{note}{Reminders}
+\begin{itemize}
+\item \textbf{Open-world assumption:} a fact that is not stated is \emph{unknown}, not false.
+\item \textbf{Defined class} ($\equiv$): membership is inferred from the conditions. \textbf{Primitive class} ($\sqsubseteq$): conditions are only checked.
+\item \textbf{Reasoner:} a program that derives the facts that follow from the axioms (here HermiT).
+\end{itemize}
+\end{note}
+
+% ---------- 3 ----------
+\section{Tool chain and libraries}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}p{3.4cm}p{11.2cm}@{}}
+\toprule
+\textbf{Tool} & \textbf{Role in the project}\\\midrule
+Python 3 (venv) & Language of all modules, in an isolated environment\\
+Owlready2 & Builds the ontology in Python and runs the HermiT reasoner (needs Java 17)\\
+rdflib & Loads the inferred OWL file and runs SPARQL queries\\
+requests & Calls Wikidata, DBpedia and the Wikipedia summary service\\
+Flask & Small API behind the chatbot\\
+Prot\'eg\'e & Visual check of the ontology (screenshots of this report)\\
+Git, GitHub & Versioning, one commit per step, branch \code{master}\\\bottomrule
+\end{tabular}
+\caption{Tools and libraries.}
+\end{table}
+
+% ---------- 4 ----------
+\section{Pipeline}
+Figure~\ref{fig:pipe} shows the three layers of the project. Table~\ref{tab:mod} gives the role of each module.
+
+\begin{figure}[H]\centering
+\resizebox{0.98\textwidth}{!}{%
+\begin{tikzpicture}[
+  every node/.style={font=\small,align=left},
+  mod/.style={draw=gpu,rounded corners=4pt,fill=white,minimum width=5.2cm,minimum height=1.45cm,align=center,inner sep=3pt},
+  ifc/.style={draw=gbl,rounded corners=4pt,fill=white,minimum width=3.3cm,minimum height=1.9cm,align=center,inner sep=3pt},
+  cyl/.style={cylinder,shape border rotate=90,aspect=0.25,draw=gor,fill=white,minimum width=3.2cm,minimum height=1.5cm,align=center,inner sep=2pt},
+  grp/.style={rounded corners=10pt,line width=0.9pt,inner sep=0.35cm},
+  arr/.style={-{Stealth[length=2mm]},gray,line width=0.6pt},
+  sub/.style={font=\scriptsize,text=gtx}]
+
+% interface
+\node[ifc] (chat) at (2.2,-2.3) {\textbf{Chat page}\\[2pt]\scriptsize\color{gtx}type a question\\[-1pt]\scriptsize\color{gtx}plane out, envelope in\\[-1pt]\scriptsize\color{gtx}answer + ranking table};
+\node[ifc] (api) at (2.2,-6.0) {\textbf{api.py (Flask)}\\[2pt]\scriptsize\color{gtx}POST /api/ask\\[-1pt]\scriptsize\color{gtx}finds the patient\\[-1pt]\scriptsize\color{gtx}returns answer + ranking};
+% modules
+\node[mod] (m1) at (10.2,-1.2) {\textbf{ontology.py}\\[1pt]\scriptsize\color{gtx}schema $\cdot$ individuals $\cdot$ build\\[-1pt]\scriptsize\color{gtx}classes, properties, restrictions};
+\node[mod] (m2) at (10.2,-3.05) {\textbf{reasoner.py}\\[1pt]\scriptsize\color{gtx}HermiT $\cdot$ classification\\[-1pt]\scriptsize\color{gtx}consistency and contradiction tests};
+\node[mod] (m3) at (10.2,-4.9) {\textbf{queries.py, kg\_linking.py}\\[1pt]\scriptsize\color{gtx}SPARQL $\cdot$ Wikidata $\cdot$ DBpedia\\[-1pt]\scriptsize\color{gtx}match ratio, ICD-10, symptom comparison};
+\node[mod] (m4) at (10.2,-6.75) {\textbf{uncertainty.py}\\[1pt]\scriptsize\color{gtx}Bayes $\cdot$ Dempster-Shafer\\[-1pt]\scriptsize\color{gtx}attention-style symptom weights};
+\node[mod] (m5) at (10.2,-8.6) {\textbf{assistant.py}\\[1pt]\scriptsize\color{gtx}NLU $\cdot$ ranking $\cdot$ templates\\[-1pt]\scriptsize\color{gtx}answer + four-ranker table};
+% data
+\node[cyl] (d1) at (6.4,-12.6) {\textbf{asserted .owl}\\[-1pt]\scriptsize\color{gtx}TBox + ABox};
+\node[cyl] (d2) at (10.2,-12.6) {\textbf{inferred .owl}\\[-1pt]\scriptsize\color{gtx}after HermiT, IDs};
+\node[cyl] (d3) at (14.0,-12.6) {\textbf{kg\_cache .json}\\[-1pt]\scriptsize\color{gtx}Wikidata, ICD-10};
+
+\begin{scope}[on background layer]
+\node[grp,draw=gbl,fill=gbl!7,fit=(chat)(api)] (gi) {};
+\node[grp,draw=gpu,fill=gpu!6,fit=(m1)(m5)] (gm) {};
+\node[grp,draw=gor,fill=gor!8,fit=(d1)(d3)] (gd) {};
+\end{scope}
+\node[anchor=south west,text=gbl] at ([yshift=2pt]gi.north west) {\textbf{INTERFACE}\\[-2pt]\scriptsize web app};
+\node[anchor=south west,text=gpu] at ([yshift=2pt]gm.north west) {\textbf{PYTHON MODULES}\\[-2pt]\scriptsize src/, one small file each};
+\node[anchor=south west,text=gor] at ([yshift=2pt]gd.north west) {\textbf{DATA}\\[-2pt]\scriptsize files and cache};
+
+\draw[arr] (chat)--(api);
+\draw[arr] (api.east) to[out=0,in=180] node[sub,above,pos=0.35,align=center]{Python function\\calls} (m5.west);
+\foreach \a/\b in {m1/m2,m2/m3,m3/m4,m4/m5}{\draw[arr] (\a.south)--(\b.north);}
+\draw[arr,<->] (gm.south)--node[sub,right,pos=0.5]{read / write}(gm.south |- gd.north);
+
+% legend
+\node[sub,anchor=west] at (-1.5,-10.6) {\textbf{\normalsize\color{black}Legend}};
+\node[draw=gbl,fill=gbl!15,rounded corners=2pt,minimum width=0.45cm,minimum height=0.32cm,label={[sub,anchor=west,xshift=2pt]east:Interface}] at (-1.3,-11.3) {};
+\node[draw=gpu,fill=gpu!15,rounded corners=2pt,minimum width=0.45cm,minimum height=0.32cm,label={[sub,anchor=west,xshift=2pt]east:Python module}] at (-1.3,-11.95) {};
+\node[draw=gor,fill=gor!15,rounded corners=2pt,minimum width=0.45cm,minimum height=0.32cm,label={[sub,anchor=west,xshift=2pt]east:Data store}] at (-1.3,-12.6) {};
+\end{tikzpicture}}
+\caption{Architecture of the project.}\label{fig:pipe}
+\end{figure}
+
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}p{3.6cm}p{11cm}@{}}
+\toprule
+\textbf{Modules} & \textbf{Responsibility}\\\midrule
+\code{schema, individuals, build\_ontology} & Create classes, properties, restrictions and individuals; save the OWL file\\
+\code{reasoner} & Classify patients from their age, check consistency, test two deliberate contradictions\\
+\code{queries, kg\_linking} & Local SPARQL, Wikidata and DBpedia links, ICD-10 codes, symptom comparison\\
+\code{uncertainty, kg\_context} & Bayes, Dempster-Shafer and attention-style weighting on data read from the graph\\
+\code{nlu, generator, assistant} & Detect the intent, rank the diseases, write the answer from templates\\
+\code{api}, \code{web/} & Serve the assistant to a browser\\\bottomrule
+\end{tabular}
+\caption{Responsibility of each module.}\label{tab:mod}
+\end{table}
+
+% ---------- 5 ----------
+\section{Project explanation}
+
+\subsection{Ontology and reasoning (topics 6.1, 6.2)}
+The TBox has three roots, Disease, Symptom and Patient, with two disjoint subclasses each. Only the age rules are \emph{defined} classes:
+\begin{align*}
+\mathit{Adult} &\equiv \mathit{Patient}\sqcap\exists\,\mathit{hasAge}.\,(\geq 18), &
+\mathit{Child} &\equiv \mathit{Patient}\sqcap\exists\,\mathit{hasAge}.\,[0,17],\\
+\mathit{Patient} &\sqsubseteq\; =1\;\mathit{hasId}, &
+\mathit{Disease} &\sqsubseteq \exists\,\mathit{diseaseHasSymptom}.\,\mathit{Symptom}.
+\end{align*}
+Since $\mathit{hasAge}$ is functional, $\mathit{hasAge}(\mathit{Patient\_004},40)$ gives $\mathit{Patient\_004}:\mathit{Adult}$ without any declaration.
+The two contradiction tests give $\bot$: an individual in $\mathit{Adult}\sqcap\mathit{Child}$, and a patient with two ids (violating $=1\,\mathit{hasId}$).
+Only the id is mandatory, so a patient with no disease stays valid (open world).
+
+\begin{minipage}[t]{0.57\textwidth}
+\vspace{0pt}
+\begin{lstlisting}[style=code]
+onto.AdultPatient.equivalent_to.append(
+    onto.Patient & onto.hasAge.some(
+        ConstrainedDatatype(int,
+                            min_inclusive=18)))
+\end{lstlisting}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.40\textwidth}
+\vspace{0pt}
+\begin{note}{Effect}
+\code{equivalent\_to} makes the class \emph{defined}: HermiT moves the individual. With \code{is\_a} it would only be checked.
+\end{note}
+\end{minipage}
+
+\subsection{Crisp ranking and Bayes (topic 6.4)}
+For a patient with observed symptoms $S_p$, and a disease $d$ with symptom set $S_d$, the crisp match ratio is
+\[
+r(d)=\frac{|S_p\cap S_d|}{|S_d|}.
+\]
+Bayes treats the symptoms as independent given the disease (naive Bayes), with a uniform prior $P(d)=1/N$:
+\[
+P(d\mid S_p)=\frac{P(d)\prod_{s\in S_p}P(s\mid d)}{\sum_{d'}P(d')\prod_{s\in S_p}P(s\mid d')},
+\qquad
+P(s\mid d)=\begin{cases}0.9/|S_d| & s\in S_d\\ 0.05 & s\notin S_d\end{cases}
+\]
+The values $0.9$ and $0.05$ are assumptions. For $S_p=\{\text{Fever},\text{Cough}\}$ the unnormalised scores are
+Measles $0.45^2=0.2025$, Tuberculosis $0.3^2=0.09$, Influenza $0.18^2=0.0324$; their sum over the 9 diseases is $0.3814$, so Measles gets $0.2025/0.3814\approx 53\%$.
+
+\subsection{Dempster-Shafer (topic 6.4)}
+The frame is $\Omega$, the set of the 9 diseases. A symptom $s$ is a piece of evidence with reliability $\rho$, put on the set $D_s$ of diseases that have it:
+\[
+m_s(D_s)=\rho,\qquad m_s(\Omega)=1-\rho .
+\]
+Two sources are combined with Dempster's rule, where $K$ is the conflict:
+\[
+(m_1\oplus m_2)(A)=\frac{1}{1-K}\sum_{B\cap C=A}m_1(B)\,m_2(C),\qquad K=\sum_{B\cap C=\emptyset}m_1(B)\,m_2(C).
+\]
+Decisions use belief, plausibility and the pignistic probability:
+\begin{gather*}
+\Bel(A)=\sum_{B\subseteq A}m(B),\qquad \Pl(A)=\sum_{B\cap A\neq\emptyset}m(B),\qquad \Bel(A)\le P(A)\le\Pl(A),\\
+\BetP(x)=\sum_{B\ni x}\frac{m(B)}{|B|}.
+\end{gather*}
+\emph{Example} (Fever and Cough, $\rho=0.8$). Fever is shared by 4 diseases and Cough by 5; three diseases have both.
+Then $K=0$, and the combined masses are $0.64$ on \{Influenza, Tuberculosis, Measles\}, $0.16$ on the Fever set, $0.16$ on the Cough set and $0.04$ on $\Omega$, so
+\[
+\BetP(\text{Measles})=\frac{0.64}{3}+\frac{0.16}{4}+\frac{0.16}{5}+\frac{0.04}{9}\approx 0.290 .
+\]
+Influenza and Tuberculosis get the same value: Dempster-Shafer cannot separate them, because a symptom only gives a \emph{set} of diseases.
+
+\begin{minipage}[t]{0.57\textwidth}
+\vspace{0pt}
+\begin{lstlisting}[style=code]
+def dempster_combine(m1, m2):
+    result, K = {}, 0.0
+    for B, mb in m1.items():
+        for C, mc in m2.items():
+            inter, p = B & C, mb * mc
+            if not inter:
+                K += p
+            else:
+                result[inter] = result.get(inter, 0.0) + p
+    if K >= 1.0:
+        raise ValueError("Total conflict")
+    return {A: v / (1.0 - K)
+            for A, v in result.items()}, K
+\end{lstlisting}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.40\textwidth}
+\vspace{0pt}
+\begin{note}{Complexity}
+Combining two mass functions with $a$ and $b$ focal sets costs $O(ab)$. Here each symptom has 2 focal sets, so $k$ symptoms cost $O(2^k)$ in the worst case, which is fine for $k\le 5$. Bayes costs $O(Nk)$.
+\end{note}
+\end{minipage}
+
+\subsection{Attention-style weighting (topic 6.4)}
+A rare symptom should weigh more than a common one. For a symptom $i$ present in $n_i$ of the $N$ diseases, the score, the attention weight (softmax over the $k$ observed symptoms) and the reliability are
+\[
+e_i=\ln\frac{N}{n_i},\qquad w_i=\frac{e^{e_i/T}}{\sum_j e^{e_j/T}},\qquad \rho_i=\min\bigl(0.95,\;0.8\,k\,w_i\bigr).
+\]
+With $T=1$ this is simply $w_i\propto 1/n_i$. If all weights are equal ($w_i=1/k$) then $\rho_i=0.8$, the baseline, so the comparison is fair.
+\emph{Example} (Fever, $n=4$, and Shortness of breath, $n=1$, $N=9$): $w=(0.2,\;0.8)$, so $\rho=(0.32,\;0.95)$.
+This is attention in spirit (score, softmax, weights) but it is \textbf{not learned}: there are no trained parameters, queries or keys.
+
+% ---------- 6 ----------
+\section{Results}
+\subsection{Ontology in Prot\'eg\'e}
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{figures/fig_classes.png}
+\caption{Class hierarchy, with the restrictions of Disease and Patient.}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{figures/fig_objprops.png}
+\caption{Object properties: domain, range and inverse of each property.}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=0.55\textwidth]{figures/fig_dataprops.png}
+\caption{Data properties, including \code{hasWikidataId} and \code{hasICD10Code} added for 6.3.}
+\end{figure}
+
+\subsection{Reasoner (topic 6.2)}
+HermiT ran in about one second. The ages $40$ and $7$ were enough to classify Patient\_004 as an adult and Patient\_005 as a child, and both contradictions were detected.
+\begin{lstlisting}
+* Owlready * Reparenting Patient_004: {Patient} => {AdultPatient}
+* Owlready * Reparenting Patient_005: {Patient} => {ChildPatient}
+Ontology is consistent.
+  [PASS] Disjointness (Adult and Child): HermiT detected the inconsistency.
+  [PASS] Cardinality (two ids): HermiT detected the inconsistency.
+\end{lstlisting}
+
+\subsection{SPARQL queries and knowledge graph (topic 6.3)}
+All 9 diseases were linked to a Wikidata id and a DBpedia resource, and each description was checked by eye (``Cold'' is searched as ``Common cold'').
+\begin{lstlisting}
+DISEASES WITH FEVER :        Chickenpox, Influenza, Measles, Tuberculosis
+CANDIDATES FOR Patient_004 : Measles 2/2 | Tuberculosis 2/3 | Influenza 2/5 | Asthma 1/2 | Chickenpox 1/3 | Cold 1/4
+Influenza -> Wikidata Q2840, ICD-10 J10, J11, J9
+  Matching: Cough, Fatigue, Fever, Headache | Only local: Muscle pain | Only Wikidata: chills, myalgia, rhinitis, ...
+\end{lstlisting}
+\textbf{Gaps.} No ICD-10 code for Measles, Diabetes and Asthma; one malformed code from Wikidata for Hypertension; synonyms are not matched (muscle pain, myalgia).
+
+\subsection{Assistant: four rankers (topic 6.4)}
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcrrrr@{\hspace{0.5cm}}lcrrrr@{}}
+\toprule
+\multicolumn{6}{c}{\textbf{Patient\_004: Fever, Cough} ($K=0$)} & \multicolumn{6}{c}{\textbf{Fever, shortness of breath} ($K=0.64$)}\\
+\cmidrule(r){1-6}\cmidrule(l){7-12}
+Disease & Crisp & Bayes & D-S & +att. & & Disease & Crisp & Bayes & D-S & +att.\\\midrule
+Measles & 2/2 & 53\% & 29\% & 29\% & & Asthma & 1/2 & 24\% & 46\% & 93\%\\
+Tuberculosis & 2/3 & 24\% & 29\% & 29\% & & Measles & 1/2 & 24\% & 12\% & 1\%\\
+Influenza & 2/5 & 9\% & 29\% & 29\% & & Chickenpox & 1/3 & 16\% & 12\% & 1\%\\
+\bottomrule
+\end{tabular}
+\caption{Ranking with the four methods (D-S $K=0.64$ with fixed reliability, $K=0.30$ with attention).}
+\end{table}
+\begin{lstlisting}
+Patient_005 : No symptom is recorded: unknown, not healthy.
+"What is the treatment for flu?" : The knowledge base has no treatment data for Influenza.
+\end{lstlisting}
+All 8 unit tests passed; the course example ($m_1\{\text{Pierre, Jean}\}=0.8$, $m_2\{\text{Jean, Marie}\}=0.6$) gives $K=0$ and the masses $0.48,\,0.12,\,0.32,\,0.08$.
+
+% ---------- 7 ----------
+\section{Discussion}
+\begin{enumerate}
+\item \textbf{Reasoning:} two patients were classified from their age alone and contradictions were caught, which a plain list cannot do.
+\item \textbf{Crisp logic:} OWL cannot say that a fever suggests flu with a given probability; the uncertainty engine fills this gap.
+\item \textbf{Disagreement:} when the evidence conflicts ($K=0.64$), Bayes ties Asthma and Measles at 24\% while Dempster-Shafer favours Asthma at 46\%.
+\item \textbf{Attention:} it changes nothing for equally specific symptoms (29\% to 29\%) and a lot for unequal ones (46\% to 93\%); part of this comes from the cap on $\rho$, so it is a modelling choice, not proof of a better diagnosis.
+\item \textbf{Limits:} a small ontology, assumed probabilities, no synonym or negation handling, and the assistant is not an LLM.
+\end{enumerate}
+
+% ---------- 8 ----------
+\section{Other: chatbot application}
+A small web chatbot (HTML, CSS, JavaScript and the Flask module \code{src/api.py}) sends a question to the assistant and shows the answer with the four-ranker table; a paper plane leaves when you send, and an envelope opens when the reply arrives.
+
+\section*{References}
+\begin{itemize}
+\item Owlready2 documentation: \url{https://owlready2.readthedocs.io}
+\item rdflib documentation: \url{https://rdflib.readthedocs.io}
+\item Python documentation: \url{https://docs.python.org/3/}
+\end{itemize}
+\end{document}

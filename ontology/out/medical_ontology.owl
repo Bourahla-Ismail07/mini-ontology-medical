@@ -280,18 +280,18 @@
 <owl:NamedIndividual rdf:about="#Influenza">
   <rdf:type rdf:resource="#InfectiousDisease"/>
   <diseaseHasSymptom rdf:resource="#MusclePain"/>
-  <diseaseHasSymptom rdf:resource="#Headache"/>
-  <diseaseHasSymptom rdf:resource="#Fatigue"/>
-  <diseaseHasSymptom rdf:resource="#Fever"/>
   <diseaseHasSymptom rdf:resource="#Cough"/>
+  <diseaseHasSymptom rdf:resource="#Headache"/>
+  <diseaseHasSymptom rdf:resource="#Fever"/>
+  <diseaseHasSymptom rdf:resource="#Fatigue"/>
   <hasDiseaseName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Influenza</hasDiseaseName>
   <hasDiseaseDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Viral respiratory infection</hasDiseaseDescription>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#Cold">
   <rdf:type rdf:resource="#InfectiousDisease"/>
-  <diseaseHasSymptom rdf:resource="#Fatigue"/>
   <diseaseHasSymptom rdf:resource="#SoreThroat"/>
+  <diseaseHasSymptom rdf:resource="#Fatigue"/>
   <diseaseHasSymptom rdf:resource="#Cough"/>
   <diseaseHasSymptom rdf:resource="#Headache"/>
   <hasDiseaseName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Cold</hasDiseaseName>
@@ -300,18 +300,18 @@
 
 <owl:NamedIndividual rdf:about="#Tuberculosis">
   <rdf:type rdf:resource="#InfectiousDisease"/>
-  <diseaseHasSymptom rdf:resource="#Fatigue"/>
   <diseaseHasSymptom rdf:resource="#Fever"/>
   <diseaseHasSymptom rdf:resource="#Cough"/>
+  <diseaseHasSymptom rdf:resource="#Fatigue"/>
   <hasDiseaseName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tuberculosis</hasDiseaseName>
   <hasDiseaseDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Bacterial infectious disease</hasDiseaseDescription>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#Chickenpox">
   <rdf:type rdf:resource="#InfectiousDisease"/>
-  <diseaseHasSymptom rdf:resource="#Fatigue"/>
   <diseaseHasSymptom rdf:resource="#Headache"/>
   <diseaseHasSymptom rdf:resource="#Fever"/>
+  <diseaseHasSymptom rdf:resource="#Fatigue"/>
   <hasDiseaseName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Chickenpox</hasDiseaseName>
   <hasDiseaseDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Viral infection causing an itchy rash</hasDiseaseDescription>
 </owl:NamedIndividual>
@@ -326,10 +326,10 @@
 
 <owl:NamedIndividual rdf:about="#Diabetes">
   <rdf:type rdf:resource="#NonInfectiousDisease"/>
-  <diseaseHasSymptom rdf:resource="#Fatigue"/>
+  <diseaseHasSymptom rdf:resource="#Polyphagia"/>
   <diseaseHasSymptom rdf:resource="#Polydipsia"/>
   <diseaseHasSymptom rdf:resource="#Polyuria"/>
-  <diseaseHasSymptom rdf:resource="#Polyphagia"/>
+  <diseaseHasSymptom rdf:resource="#Fatigue"/>
   <hasDiseaseName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Diabetes</hasDiseaseName>
   <hasDiseaseDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Disease affecting blood glucose regulation</hasDiseaseDescription>
 </owl:NamedIndividual>
