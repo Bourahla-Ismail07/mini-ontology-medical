@@ -10,29 +10,29 @@
         "answer": "Observed symptoms of Patient_004: cough, fever.\nDempster-Shafer cannot separate: Influenza, Measles, Tuberculosis (tied at 29%).\nBelief interval for Influenza: [0.00, 1.00] (wide: the evidence does not single it out).\nConflict K = 0.00: the symptoms agree with each other.\nBayes favours Measles (53%).\nCrisp match: Measles (2/2 of its symptoms observed).\nAttention gives the most weight to fever (56%) because 4 diseases have it.\nWith attention the top candidates stay the same (Influenza, Measles, Tuberculosis: 29% -> 29%).\n\nDetails:\n  - Influenza (Wikidata Q2840; ICD-10 J10, J11, J9): infectious disease caused by an influenza virus\n  - Measles (Wikidata Q79793): viral disease affecting humans\n  - Tuberculosis (Wikidata Q12204; ICD-10 A15-A19): infectious disease caused by the bacterium Mycobacterium tuberculosis\n\nThis is a knowledge-base ranking with illustrative numbers, not a medical diagnosis.",
         "analysis": {
             "crisp": {
-                "Asthma": [
+                "Cold": [
                     1,
-                    2
+                    4
+                ],
+                "Tuberculosis": [
+                    2,
+                    3
                 ],
                 "Measles": [
                     2,
                     2
                 ],
-                "Influenza": [
-                    2,
-                    5
-                ],
-                "Cold": [
-                    1,
-                    4
-                ],
                 "Chickenpox": [
                     1,
                     3
                 ],
-                "Tuberculosis": [
+                "Influenza": [
                     2,
-                    3
+                    5
+                ],
+                "Asthma": [
+                    1,
+                    2
                 ]
             },
             "bayes": {
@@ -42,44 +42,44 @@
                 "Asthma": 0.0590318772136954,
                 "Chickenpox": 0.03935458480913027,
                 "Cold": 0.0295159386068477,
-                "Migraine": 0.006559097468188378,
                 "Hypertension": 0.006559097468188378,
+                "Migraine": 0.006559097468188378,
                 "Diabetes": 0.006559097468188378
             },
             "ds": {
                 "betp": {
-                    "Migraine": 0.004444444444444442,
                     "Hypertension": 0.004444444444444442,
-                    "Asthma": 0.03644444444444443,
-                    "Measles": 0.2897777777777778,
-                    "Influenza": 0.2897777777777778,
+                    "Migraine": 0.004444444444444442,
                     "Cold": 0.03644444444444443,
-                    "Diabetes": 0.004444444444444442,
+                    "Tuberculosis": 0.2897777777777778,
+                    "Measles": 0.2897777777777778,
                     "Chickenpox": 0.04444444444444444,
-                    "Tuberculosis": 0.2897777777777778
+                    "Diabetes": 0.004444444444444442,
+                    "Influenza": 0.2897777777777778,
+                    "Asthma": 0.03644444444444443
                 },
                 "bel_pl": {
-                    "Migraine": [
-                        0,
-                        0.03999999999999998
-                    ],
                     "Hypertension": [
                         0,
                         0.03999999999999998
                     ],
-                    "Asthma": [
+                    "Migraine": [
+                        0,
+                        0.03999999999999998
+                    ],
+                    "Cold": [
                         0,
                         0.19999999999999996
+                    ],
+                    "Tuberculosis": [
+                        0,
+                        1.0
                     ],
                     "Measles": [
                         0,
                         1.0
                     ],
-                    "Influenza": [
-                        0,
-                        1.0
-                    ],
-                    "Cold": [
+                    "Chickenpox": [
                         0,
                         0.19999999999999996
                     ],
@@ -87,65 +87,65 @@
                         0,
                         0.03999999999999998
                     ],
-                    "Chickenpox": [
-                        0,
-                        0.19999999999999996
-                    ],
-                    "Tuberculosis": [
+                    "Influenza": [
                         0,
                         1.0
+                    ],
+                    "Asthma": [
+                        0,
+                        0.19999999999999996
                     ]
                 },
                 "K": 0.0
             },
             "ds_att": {
                 "betp": {
-                    "Migraine": 0.0035665294924554147,
                     "Hypertension": 0.0035665294924554147,
-                    "Asthma": 0.019368998628257878,
-                    "Measles": 0.2942661179698217,
-                    "Influenza": 0.2942661179698217,
+                    "Migraine": 0.0035665294924554147,
                     "Cold": 0.019368998628257878,
-                    "Diabetes": 0.0035665294924554147,
+                    "Tuberculosis": 0.2942661179698217,
+                    "Measles": 0.2942661179698217,
                     "Chickenpox": 0.06776406035665292,
-                    "Tuberculosis": 0.2942661179698217
+                    "Diabetes": 0.0035665294924554147,
+                    "Influenza": 0.2942661179698217,
+                    "Asthma": 0.019368998628257878
                 },
                 "bel_pl": {
-                    "Migraine": [
-                        0,
-                        0.03209876543209873
-                    ],
                     "Hypertension": [
                         0,
                         0.03209876543209873
                     ],
-                    "Asthma": [
+                    "Migraine": [
                         0,
-                        0.11111111111111105
-                    ],
-                    "Measles": [
-                        0,
-                        1.0
-                    ],
-                    "Influenza": [
-                        0,
-                        1.0
+                        0.03209876543209873
                     ],
                     "Cold": [
                         0,
                         0.11111111111111105
                     ],
-                    "Diabetes": [
+                    "Tuberculosis": [
                         0,
-                        0.03209876543209873
+                        1.0
+                    ],
+                    "Measles": [
+                        0,
+                        1.0
                     ],
                     "Chickenpox": [
                         0,
                         0.28888888888888875
                     ],
-                    "Tuberculosis": [
+                    "Diabetes": [
+                        0,
+                        0.03209876543209873
+                    ],
+                    "Influenza": [
                         0,
                         1.0
+                    ],
+                    "Asthma": [
+                        0,
+                        0.11111111111111105
                     ]
                 },
                 "K": 0.0
@@ -172,10 +172,6 @@
                     2,
                     2
                 ],
-                "Influenza": [
-                    1,
-                    5
-                ],
                 "Cold": [
                     1,
                     4
@@ -183,6 +179,10 @@
                 "Chickenpox": [
                     1,
                     3
+                ],
+                "Influenza": [
+                    1,
+                    5
                 ]
             },
             "bayes": {
@@ -191,33 +191,37 @@
                 "Cold": 0.04495504495504496,
                 "Influenza": 0.035964035964035954,
                 "Hypertension": 0.00999000999000999,
-                "Asthma": 0.00999000999000999,
+                "Tuberculosis": 0.00999000999000999,
                 "Measles": 0.00999000999000999,
                 "Diabetes": 0.00999000999000999,
-                "Tuberculosis": 0.00999000999000999
+                "Asthma": 0.00999000999000999
             },
             "ds": {
                 "betp": {
-                    "Migraine": 0.8444444444444446,
                     "Hypertension": 0.004444444444444442,
-                    "Asthma": 0.004444444444444442,
-                    "Measles": 0.004444444444444442,
-                    "Influenza": 0.04444444444444444,
+                    "Migraine": 0.8444444444444446,
                     "Cold": 0.04444444444444444,
-                    "Diabetes": 0.004444444444444442,
+                    "Tuberculosis": 0.004444444444444442,
+                    "Measles": 0.004444444444444442,
                     "Chickenpox": 0.04444444444444444,
-                    "Tuberculosis": 0.004444444444444442
+                    "Diabetes": 0.004444444444444442,
+                    "Influenza": 0.04444444444444444,
+                    "Asthma": 0.004444444444444442
                 },
                 "bel_pl": {
-                    "Migraine": [
-                        0.8,
-                        1.0
-                    ],
                     "Hypertension": [
                         0,
                         0.03999999999999998
                     ],
-                    "Asthma": [
+                    "Migraine": [
+                        0.8,
+                        1.0
+                    ],
+                    "Cold": [
+                        0,
+                        0.19999999999999996
+                    ],
+                    "Tuberculosis": [
                         0,
                         0.03999999999999998
                     ],
@@ -225,11 +229,7 @@
                         0,
                         0.03999999999999998
                     ],
-                    "Influenza": [
-                        0,
-                        0.19999999999999996
-                    ],
-                    "Cold": [
+                    "Chickenpox": [
                         0,
                         0.19999999999999996
                     ],
@@ -237,11 +237,11 @@
                         0,
                         0.03999999999999998
                     ],
-                    "Chickenpox": [
+                    "Influenza": [
                         0,
                         0.19999999999999996
                     ],
-                    "Tuberculosis": [
+                    "Asthma": [
                         0,
                         0.03999999999999998
                     ]
@@ -250,26 +250,30 @@
             },
             "ds_att": {
                 "betp": {
-                    "Migraine": 0.9577777777777777,
                     "Hypertension": 0.003777777777777781,
-                    "Asthma": 0.003777777777777781,
-                    "Measles": 0.003777777777777781,
-                    "Influenza": 0.007777777777777784,
+                    "Migraine": 0.9577777777777777,
                     "Cold": 0.007777777777777784,
-                    "Diabetes": 0.003777777777777781,
+                    "Tuberculosis": 0.003777777777777781,
+                    "Measles": 0.003777777777777781,
                     "Chickenpox": 0.007777777777777784,
-                    "Tuberculosis": 0.003777777777777781
+                    "Diabetes": 0.003777777777777781,
+                    "Influenza": 0.007777777777777784,
+                    "Asthma": 0.003777777777777781
                 },
                 "bel_pl": {
-                    "Migraine": [
-                        0.95,
-                        1.0
-                    ],
                     "Hypertension": [
                         0,
                         0.03400000000000003
                     ],
-                    "Asthma": [
+                    "Migraine": [
+                        0.95,
+                        1.0
+                    ],
+                    "Cold": [
+                        0,
+                        0.050000000000000044
+                    ],
+                    "Tuberculosis": [
                         0,
                         0.03400000000000003
                     ],
@@ -277,11 +281,7 @@
                         0,
                         0.03400000000000003
                     ],
-                    "Influenza": [
-                        0,
-                        0.050000000000000044
-                    ],
-                    "Cold": [
+                    "Chickenpox": [
                         0,
                         0.050000000000000044
                     ],
@@ -289,11 +289,11 @@
                         0,
                         0.03400000000000003
                     ],
-                    "Chickenpox": [
+                    "Influenza": [
                         0,
                         0.050000000000000044
                     ],
-                    "Tuberculosis": [
+                    "Asthma": [
                         0,
                         0.03400000000000003
                     ]
@@ -327,85 +327,85 @@
         "answer": "Observed symptoms of the user: fever, shortness of breath.\nDempster-Shafer favours Asthma (46%).\nBelief interval for Asthma: [0.44, 0.56].\nConflict K = 0.64: the symptoms point in different directions, so the result is less reliable.\nBayes favours Asthma, Measles (24%).\nCrisp match: Asthma, Measles tie (1/2 of their symptoms observed).\nAttention gives the most weight to shortness of breath (80%) because only Asthma has it.\nWith attention the top candidates stay the same (Asthma: 46% -> 93%).\n\nDetails:\n  - Asthma (Wikidata Q35869): long-term disease involving inflamed airways\n\nThis is a knowledge-base ranking with illustrative numbers, not a medical diagnosis.",
         "analysis": {
             "crisp": {
-                "Asthma": [
+                "Tuberculosis": [
                     1,
-                    2
+                    3
                 ],
                 "Measles": [
                     1,
                     2
                 ],
-                "Influenza": [
-                    1,
-                    5
-                ],
                 "Chickenpox": [
                     1,
                     3
                 ],
-                "Tuberculosis": [
+                "Influenza": [
                     1,
-                    3
+                    5
+                ],
+                "Asthma": [
+                    1,
+                    2
                 ]
             },
             "bayes": {
-                "Asthma": 0.2393617021276596,
                 "Measles": 0.2393617021276596,
-                "Chickenpox": 0.1595744680851064,
+                "Asthma": 0.2393617021276596,
                 "Tuberculosis": 0.1595744680851064,
+                "Chickenpox": 0.1595744680851064,
                 "Influenza": 0.09574468085106382,
-                "Migraine": 0.026595744680851064,
                 "Hypertension": 0.026595744680851064,
+                "Migraine": 0.026595744680851064,
                 "Cold": 0.026595744680851064,
                 "Diabetes": 0.026595744680851064
             },
             "ds": {
                 "betp": {
-                    "Migraine": 0.012345679012345677,
                     "Hypertension": 0.012345679012345677,
-                    "Asthma": 0.4567901234567902,
-                    "Measles": 0.12345679012345681,
-                    "Influenza": 0.12345679012345681,
+                    "Migraine": 0.012345679012345677,
                     "Cold": 0.012345679012345677,
-                    "Diabetes": 0.012345679012345677,
+                    "Tuberculosis": 0.12345679012345681,
+                    "Measles": 0.12345679012345681,
                     "Chickenpox": 0.12345679012345681,
-                    "Tuberculosis": 0.12345679012345681
+                    "Diabetes": 0.012345679012345677,
+                    "Influenza": 0.12345679012345681,
+                    "Asthma": 0.4567901234567902
                 },
                 "bel_pl": {
-                    "Migraine": [
-                        0,
-                        0.11111111111111109
-                    ],
                     "Hypertension": [
                         0,
                         0.11111111111111109
                     ],
-                    "Asthma": [
-                        0.44444444444444453,
+                    "Migraine": [
+                        0,
+                        0.11111111111111109
+                    ],
+                    "Cold": [
+                        0,
+                        0.11111111111111109
+                    ],
+                    "Tuberculosis": [
+                        0,
                         0.5555555555555556
                     ],
                     "Measles": [
                         0,
                         0.5555555555555556
                     ],
-                    "Influenza": [
+                    "Chickenpox": [
                         0,
                         0.5555555555555556
-                    ],
-                    "Cold": [
-                        0,
-                        0.11111111111111109
                     ],
                     "Diabetes": [
                         0,
                         0.11111111111111109
                     ],
-                    "Chickenpox": [
+                    "Influenza": [
                         0,
                         0.5555555555555556
                     ],
-                    "Tuberculosis": [
-                        0,
+                    "Asthma": [
+                        0.44444444444444453,
                         0.5555555555555556
                     ]
                 },
@@ -413,52 +413,52 @@
             },
             "ds_att": {
                 "betp": {
-                    "Migraine": 0.005427841634738191,
                     "Hypertension": 0.005427841634738191,
-                    "Asthma": 0.933588761174968,
-                    "Measles": 0.011174968071519804,
-                    "Influenza": 0.011174968071519804,
+                    "Migraine": 0.005427841634738191,
                     "Cold": 0.005427841634738191,
-                    "Diabetes": 0.005427841634738191,
+                    "Tuberculosis": 0.011174968071519804,
+                    "Measles": 0.011174968071519804,
                     "Chickenpox": 0.011174968071519804,
-                    "Tuberculosis": 0.011174968071519804
+                    "Diabetes": 0.005427841634738191,
+                    "Influenza": 0.011174968071519804,
+                    "Asthma": 0.933588761174968
                 },
                 "bel_pl": {
-                    "Migraine": [
-                        0,
-                        0.048850574712643716
-                    ],
                     "Hypertension": [
                         0,
                         0.048850574712643716
                     ],
-                    "Asthma": [
-                        0.9281609195402298,
-                        0.9770114942528736
-                    ],
-                    "Measles": [
+                    "Migraine": [
                         0,
-                        0.07183908045977017
-                    ],
-                    "Influenza": [
-                        0,
-                        0.07183908045977017
+                        0.048850574712643716
                     ],
                     "Cold": [
                         0,
                         0.048850574712643716
                     ],
-                    "Diabetes": [
+                    "Tuberculosis": [
                         0,
-                        0.048850574712643716
+                        0.07183908045977017
+                    ],
+                    "Measles": [
+                        0,
+                        0.07183908045977017
                     ],
                     "Chickenpox": [
                         0,
                         0.07183908045977017
                     ],
-                    "Tuberculosis": [
+                    "Diabetes": [
+                        0,
+                        0.048850574712643716
+                    ],
+                    "Influenza": [
                         0,
                         0.07183908045977017
+                    ],
+                    "Asthma": [
+                        0.9281609195402298,
+                        0.9770114942528736
                     ]
                 },
                 "K": 0.30399999999999994
