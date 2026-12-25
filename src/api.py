@@ -63,13 +63,16 @@ def ask():
         return jsonify(error="The question is too long (500 characters max)."), 400
 
     try:
-        result = answer(question, GRAPH, find_patient(question), CACHE)
+        result = answer(question, GRAPH, find_patient(question), CACHE,
+                        use_llm=data.get("llm") is True)
     except Exception as error:  # keep the server alive, tell the user
         return jsonify(error=f"The assistant failed: {error}"), 500
 
     return jsonify(
         answer=result["answer"],
         intent=result["intent"],
+        llm=result["llm"],
+        llm_note=result["llm_note"],
         ranking=ranking(result["analysis"]),
     )
 

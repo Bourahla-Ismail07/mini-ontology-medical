@@ -177,3 +177,6 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--blue); outl
   body { padding: 0; }
   .chat { border: 0; border-radius: 0; height: 100%; }
 }
+
+.toggle { padding: 0 24px 8px; color: var(--muted); font-size: 13px; cursor: pointer; }
+.llm-note { display: block; margin-top: 8px; color: var(--muted); font-size: 12px; }

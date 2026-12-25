@@ -5,6 +5,7 @@ from kg_context import build_context
 from kg_linking import load_cache
 from nlu import understand
 from generator import generate
+from llm import LLM_INTENTS, reword
 from queries import load_local_graph
 from uncertainty import (
     mass_from_symptom, combine_all, belief, plausibility, pignistic,
@@ -67,7 +68,7 @@ def analyse(ctx):
     }
 
 
-def answer(question, graph, patient=None, cache=None):
+def answer(question, graph, patient=None, cache=None, use_llm=False):
     """Layers 1 to 4. `patient` is optional: symptoms can be typed in the question."""
     ctx = build_context(graph, patient or "Anonymous", cache)
     ctx["patient"] = patient or "the user"
@@ -80,7 +81,19 @@ def answer(question, graph, patient=None, cache=None):
     analysis = analyse(ctx) if understood["intent"] == "diagnose" else None
     text = generate(understood, ctx, analysis)
 
+    used_llm, note = False, None
+    # treatment and unknown questions never reach the model (nor do empty rankings)
+    if use_llm and understood["intent"] in LLM_INTENTS and analysis != {}:
+        required = understood["diseases"]
+        if analysis:
+            betp = analysis["ds"]["betp"]
+            best = max(betp.values())
+            required = sorted(d for d in betp if best - betp[d] < 1e-6)[:4]
+        text, used_llm, note = reword(question, text, ctx["omega"], required)
+
     return {
+        "llm": used_llm,
+        "llm_note": note,
         "question": question,
         "patient": patient,
         "intent": understood["intent"],

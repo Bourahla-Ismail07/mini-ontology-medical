@@ -60,6 +60,17 @@ A deterministic assistant, not an LLM. It reads a question, retrieves facts from
 ranks candidate diseases with crisp matching, Bayes, Dempster-Shafer and Dempster-Shafer with
 attention-style weighting, and answers from templates.
 
+## Local LLM (v1.0.1, optional)
+A model running on your machine with [Ollama](https://ollama.com) can reword the answers.
+It does not rank diseases; a reply that adds a number, a disease or treatment advice is rejected.
+
+```
+ollama pull llama3.2:3b
+python src/api.py
+```
+
+Then tick "Reword with local LLM" in the page. Other model: set the `LLM_MODEL` variable.
+
 ## Disclaimer
 The patients are synthetic and all probabilities are illustrative assumptions.
 This project is not medical advice.

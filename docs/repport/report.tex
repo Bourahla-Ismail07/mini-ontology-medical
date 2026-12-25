@@ -54,7 +54,7 @@
 {\Huge\bfseries Mini-Ontology}\\[6pt]
 {\large Medical domain: OWL reasoning, knowledge graph and uncertainty}\\[10pt]
 Bourahla Ismail Ahmed Abdelaziz \quad|\quad 4th year, AI Engineering\\
-December 6, 2026
+December 25, 2026 \quad|\quad Version 1.0.1
 \end{center}
 \vspace{4pt}\hrule
 
@@ -65,6 +65,7 @@ The ontology is written in OWL from Python, then checked by an automatic reasone
 It is linked to two public knowledge graphs, Wikidata and DBpedia (6.3).
 As the extension (6.4), a knowledge-based assistant ranks candidate diseases from symptoms
 with Bayes and Dempster-Shafer, and a small web chatbot gives access to it.
+Version 1.0.1 adds an optional local language model that rewords the answers.
 
 % ---------- 2 ----------
 \section{Introduction}
@@ -97,6 +98,7 @@ Owlready2 & Builds the ontology in Python and runs the HermiT reasoner (needs Ja
 rdflib & Loads the inferred OWL file and runs SPARQL queries\\
 requests & Calls Wikidata, DBpedia and the Wikipedia summary service\\
 Flask & Small API behind the chatbot\\
+Ollama & Optional, runs the language model (\code{llama3.2:3b} by default) on the same machine\\
 Prot\'eg\'e & Visual check of the ontology (screenshots of this report)\\
 Git, GitHub & Versioning, one commit per step, branch \code{master}\\\bottomrule
 \end{tabular}
@@ -325,6 +327,24 @@ Patient_005 : No symptom is recorded: unknown, not healthy.
 \end{lstlisting}
 All 8 unit tests passed; the course example ($m_1\{\text{Pierre, Jean}\}=0.8$, $m_2\{\text{Jean, Marie}\}=0.6$) gives $K=0$ and the masses $0.48,\,0.12,\,0.32,\,0.08$.
 
+\subsection{Local LLM (version 1.0.1)}
+The new module \code{src/llm.py} sends the template answer to a model served by Ollama on \code{127.0.0.1}
+(temperature 0), so the question and the facts stay on the machine. It is off by default.
+The model only rewords: intent detection, ranking and all numbers still come from the ontology and the engine.
+Treatment and unrecognised questions are never sent to it.
+
+A reply is rejected, and the template answer is shown, if it
+(i) contains a number absent from the facts, (ii) names a disease of the ontology absent from the facts,
+(iii) drops a favoured or requested disease, or (iv) adds a treatment word.
+The same fallback applies if Ollama is off or too slow. The disclaimer is added by the code, not by the model.
+
+\textbf{Limits:} these checks are lexical. They cannot detect two numbers swapped between diseases,
+a reversed statement, a disease unknown to the ontology or an added symptom.
+The four-ranker table stays on screen for comparison.
+
+\textbf{Tests:} \code{tests/test\_llm.py} replaces the model with fixed replies, so it checks the guardrail
+and the fallback, not the quality of a real model. The full suite of 70 tests passes.
+
 % ---------- 7 ----------
 \section{Discussion}
 \begin{enumerate}
@@ -332,7 +352,7 @@ All 8 unit tests passed; the course example ($m_1\{\text{Pierre, Jean}\}=0.8$, $
 \item \textbf{Crisp logic:} OWL cannot say that a fever suggests flu with a given probability; the uncertainty engine fills this gap.
 \item \textbf{Disagreement:} when the evidence conflicts ($K=0.64$), Bayes ties Asthma and Measles at 24\% while Dempster-Shafer favours Asthma at 46\%.
 \item \textbf{Attention:} it changes nothing for equally specific symptoms (29\% to 29\%) and a lot for unequal ones (46\% to 93\%); part of this comes from the cap on $\rho$, so it is a modelling choice, not proof of a better diagnosis.
-\item \textbf{Limits:} a small ontology, assumed probabilities, no synonym or negation handling, and the assistant is not an LLM.
+\item \textbf{Limits:} a small ontology, assumed probabilities, no synonym or negation handling, and the ranking engine only understands the designed question types; the optional LLM rewords answers but does not extend that.
 \end{enumerate}
 
 % ---------- 8 ----------

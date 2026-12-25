@@ -82,7 +82,7 @@ async function ask(question) {
       fetch("/api/ask", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question }),
+        body: JSON.stringify({ question, llm: document.getElementById("llm").checked }),
       }),
       wait(1100), // let the plane leave and the envelope arrive
     ]);
@@ -99,6 +99,12 @@ async function ask(question) {
 
   const bubble = addBubble(botRow, failed ? data.error : data.answer, "reveal" + (failed ? " error" : ""));
   if (!failed) addTable(bubble, data.ranking || []);
+  if (!failed && data.llm_note) {
+    const info = document.createElement("small");
+    info.className = "llm-note";
+    info.textContent = data.llm_note;
+    bubble.appendChild(info);
+  }
   scrollDown();
 
   send.disabled = false;
